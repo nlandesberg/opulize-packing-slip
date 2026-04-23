@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: opulize-labels
+    env: python
+    region: frankfurt
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -b 0.0.0.0:$PORT packing_slip_server:app
